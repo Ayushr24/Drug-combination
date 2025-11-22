@@ -1,0 +1,24 @@
+{
+  "total_records": 50000,
+  "top_categories": {
+    "Antidepressant": 6354,
+    "Analgesic": 6340,
+    "Antiseptic": 6315,
+    "Antifungal": 6289,
+    "Antipyretic": 6280
+  },
+  "top_manufacturers": {
+    "Boehringer Ingelheim GmbH": 2587,
+    "Amgen Inc.": 2549,
+    "Bristol-Myers Squibb Company": 2541,
+    "Takeda Pharmaceutical Company Limited": 2535,
+    "Biogen Inc.": 2527
+  },
+  "strength": {
+    "count": 50000,
+    "mean_mg": 497.93,
+    "median_mg": 497.0,
+    "min_mg": 1.0,
+    "max_mg": 999.0
+  }
+}

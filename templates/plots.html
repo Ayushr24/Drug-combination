@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Visualizations</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; background:#f7f7f7 }
+        .container { background:white; padding:20px; border-radius:8px }
+        h1 { text-align:center; color:#2c3e50 }
+        .grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px }
+        img { width:100%; border:1px solid #ddd; background:#fff; padding:6px; border-radius:6px }
+        .full { grid-column: 1 / -1 }
+        .back { display:block; margin-top:16px; text-decoration:none; background:#3498db; color:white; padding:10px; text-align:center; border-radius:6px }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Medicine Dataset — Visualizations</h1>
+        <div class="grid">
+            <div>
+                <h3>Top 10 Drug Categories</h3>
+                <img src="{{ url_for('static', filename='plots/top_categories.png') }}" alt="Top categories">
+            </div>
+            <div>
+                <h3>Prescription vs Over-the-Counter</h3>
+                <img src="{{ url_for('static', filename='plots/classification_pie.png') }}" alt="Classification pie">
+            </div>
+
+            <div>
+                <h3>Strength Distribution (mg)</h3>
+                <img src="{{ url_for('static', filename='plots/strength_histogram.png') }}" alt="Strength histogram">
+            </div>
+            <div>
+                <h3>Top 10 Manufacturers</h3>
+                <img src="{{ url_for('static', filename='plots/top_manufacturers.png') }}" alt="Top manufacturers">
+            </div>
+
+            <div class="full">
+                <h3>Most Common Dosage Forms</h3>
+                <img src="{{ url_for('static', filename='plots/dosage_forms.png') }}" alt="Dosage forms">
+            </div>
+        </div>
+
+        <a class="back" href="/">Back to Home</a>
+    </div>
+</body>
+</html>

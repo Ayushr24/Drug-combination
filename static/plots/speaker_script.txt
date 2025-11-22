@@ -1,0 +1,6 @@
+Bullet 1: Our dataset includes fifty thousand medication records covering sixty-four drug names and twenty manufacturers, delivering solid data breadth to demonstrate interaction detection, visual analytics, and prototype validation across common therapeutic classes.
+
+Bullet 2: A concentrated portion—over sixty percent—belongs to five major categories like antidepressants and analgesics, giving us targeted, clinically-relevant areas for evaluation and focused user testing scenarios.
+
+Bullet 3: The dataset is nearly evenly split between Over-the-Counter and Prescription items, allowing us to validate both consumer-facing behaviors and clinical decision support use cases in the app.
+

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interaction Results - Drug Interaction Checker</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .summary {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            border-left: 4px solid #3498db;
+        }
+        .summary h2 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .summary p {
+            margin: 5px 0;
+            font-size: 16px;
+        }
+        .results {
+            margin-bottom: 30px;
+        }
+        .alert {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+        .alert.no-interaction {
+            background-color: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-left: 4px solid #27ae60;
+        }
+        .alert h3 {
+            margin-top: 0;
+            color: #856404;
+        }
+        .alert.no-interaction h3 {
+            color: #155724;
+        }
+        .alert p {
+            margin-bottom: 0;
+            line-height: 1.5;
+        }
+        .back-btn {
+            background-color: #3498db;
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            display: inline-block;
+            text-align: center;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .back-btn:hover {
+            background-color: #2980b9;
+        }
+        .disclaimer {
+            background-color: #f8d7da;
+            border: 1px solid #f5c6cb;
+            border-left: 4px solid #e74c3c;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 30px;
+            font-size: 14px;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Interaction Results</h1>
+        
+        <div class="summary">
+            <h2>Analysis Summary</h2>
+            <p><strong>Drug 1:</strong> {{ drug1 }}</p>
+            <p><strong>Drug 2:</strong> {{ drug2 }}</p>
+            <p><strong>Genetic Profile:</strong> {{ genotype }}</p>
+        </div>
+        
+        <div class="results">
+            <h2>Interaction Analysis</h2>
+            
+            {% for result in results %}
+                {% if "No significant interactions found" in result %}
+                <div class="alert no-interaction">
+                    <h3>✓ No Significant Interactions</h3>
+                    <p>{{ result }}</p>
+                </div>
+                {% else %}
+                <div class="alert">
+                    <h3>⚠️ Interaction Alert</h3>
+                    <p>{{ result }}</p>
+                </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+        
+        <a href="/" class="back-btn">Check Another Drug Combination</a>
+        
+        <div class="disclaimer">
+            <strong>Important Disclaimer:</strong> This is a demonstration application with simulated data for educational purposes only. 
+            In clinical practice, always consult current drug interaction databases, pharmacogenomic guidelines, and healthcare professionals 
+            before making any medication decisions. This tool should not be used as the sole basis for clinical decision-making.
+        </div>
+    </div>
+</body>
+</html>
